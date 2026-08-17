@@ -3,6 +3,7 @@
 import React, { useRef } from "react";
 import { motion } from "framer-motion";
 import { Zap, ArrowUpRight, CheckCircle2, Sparkles, GitBranch } from "lucide-react";
+import { trackEvent } from "@/lib/firebase";
 
 interface Project {
   id: number;
@@ -147,11 +148,11 @@ function ProjectCard({
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div className="lg:col-span-7 space-y-6">
             <div className="flex items-center gap-3">
-              <span
+              {/* <span
                 className={`px-3 py-1 rounded-full font-mono text-xs font-black uppercase border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] ${project.accentBadge}`}
               >
                 0{index + 1} / 0{total}
-              </span>
+              </span> */}
               <span className="font-mono text-xs font-extrabold uppercase tracking-wider bg-black/10 px-3 py-1 rounded-full border border-black/20">
                 {project.category}
               </span>
@@ -199,6 +200,14 @@ function ProjectCard({
                   href={project.liveLink}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() =>
+                    trackEvent("select_content", {
+                      content_type: "portfolio_project",
+                      item_id: project.title.toLowerCase().replace(/\s+/g, "_"),
+                      project_title: project.title,
+                      action: "visit_live_site",
+                    })
+                  }
                   whileHover={{ scale: 1.04 }}
                   whileTap={{ scale: 0.96 }}
                   className="group inline-flex items-center gap-2 bg-black text-white px-6 py-3 rounded-xl font-bold text-sm border-2 border-black shadow-[6px_6px_0px_0px_rgba(255,255,255,1)] hover:translate-x-[3px] hover:translate-y-[3px] hover:shadow-[2px_2px_0px_0px_rgba(255,255,255,1)] hover:bg-white hover:text-black active:translate-x-[5px] active:translate-y-[5px] active:shadow-none transition-all"
@@ -212,6 +221,14 @@ function ProjectCard({
                   href={project.githubLink}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() =>
+                    trackEvent("select_content", {
+                      content_type: "portfolio_project",
+                      item_id: project.title.toLowerCase().replace(/\s+/g, "_"),
+                      project_title: project.title,
+                      action: "view_source_code",
+                    })
+                  }
                   whileHover={{ scale: 1.04 }}
                   whileTap={{ scale: 0.96 }}
                   className="group inline-flex items-center gap-2 bg-white text-black px-6 py-3 rounded-xl font-bold text-sm border-2 border-black shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[3px] hover:translate-y-[3px] hover:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] hover:bg-black hover:text-white active:translate-x-[5px] active:translate-y-[5px] active:shadow-none transition-all"

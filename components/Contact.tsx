@@ -50,7 +50,7 @@ export default function Contact() {
             <button
               type="button"
               onClick={openContact}
-              className="underline decoration-punch-red decoration-2 underline-offset-2 font-bold hover:text-punch-red transition-colors"
+              className="underline decoration-punch-red decoration-2 underline-offset-2 font-bold hover:text-punch-red transition-colors cursor-pointer"
             >
               Open the modal form
             </button>
@@ -70,7 +70,7 @@ export default function Contact() {
               {
                 icon: Mail,
                 label: "Email",
-                value: "anupashtankar2@gmail.com",
+                value: "anupashtankar@outlook.com",
                 color: "bg-electric-lime",
               },
               {

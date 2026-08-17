@@ -3,7 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowUpRight, Sparkles, Terminal, Zap } from "lucide-react";
+import { ArrowUpRight, Sparkles, Terminal, Zap, Download } from "lucide-react";
 import { useContactModal } from "@/components/ContactModalContext";
 
 const bootLines = [
@@ -107,11 +107,10 @@ export default function Hero() {
                     initial={{ opacity: 0, x: -12 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ type: "spring", stiffness: 400, damping: 28 }}
-                    className={`text-sm md:text-base ${
-                      i === bootLines.length - 1
-                        ? "text-electric-lime font-bold"
-                        : "text-gray-300"
-                    }`}
+                    className={`text-sm md:text-base ${i === bootLines.length - 1
+                      ? "text-electric-lime font-bold"
+                      : "text-gray-300"
+                      }`}
                   >
                     {line}
                   </motion.p>
@@ -151,10 +150,10 @@ export default function Hero() {
           booting
             ? {}
             : {
-                x: [0, 30, -20, 0],
-                y: [0, -25, 15, 0],
-                scale: [1, 1.1, 0.95, 1],
-              }
+              x: [0, 30, -20, 0],
+              y: [0, -25, 15, 0],
+              scale: [1, 1.1, 0.95, 1],
+            }
         }
         transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
         className="absolute -top-24 -right-24 w-56 h-56 sm:w-72 sm:h-72 rounded-full bg-electric-lime/30 blur-3xl pointer-events-none"
@@ -165,9 +164,9 @@ export default function Hero() {
           booting
             ? {}
             : {
-                x: [0, -20, 25, 0],
-                y: [0, 20, -15, 0],
-              }
+              x: [0, -20, 25, 0],
+              y: [0, 20, -15, 0],
+            }
         }
         transition={{ duration: 14, repeat: Infinity, ease: "easeInOut" }}
         className="absolute -bottom-32 -left-16 w-64 h-64 sm:w-80 sm:h-80 rounded-full bg-punch-red/20 blur-3xl pointer-events-none"
@@ -197,7 +196,7 @@ export default function Hero() {
             <span className="relative inline-flex rounded-full h-2.5 w-2.5 sm:h-3 sm:w-3 bg-green-500" />
           </span>
           <span className="sm:hidden">AVAILABLE</span>
-          <span className="hidden sm:inline">AVAILABLE FOR ROLES</span>
+          <span className="hidden sm:inline">AVAILABLE FOR DEVELOPER ROLES</span>
         </motion.div>
       </nav>
 
@@ -216,11 +215,11 @@ export default function Hero() {
               booting
                 ? {}
                 : {
-                    opacity: 1,
-                    scale: 1,
-                    rotate: badge.rotation,
-                    y: [0, -10, 0, 8, 0],
-                  }
+                  opacity: 1,
+                  scale: 1,
+                  rotate: badge.rotation,
+                  y: [0, -10, 0, 8, 0],
+                }
             }
             transition={{
               opacity: { type: "spring", stiffness: 280, damping: 18, delay: 0.35 + badge.id * 0.12 },
@@ -278,15 +277,13 @@ export default function Hero() {
                         damping: 18,
                         delay: 0.2 + lineIdx * 0.18 + wordIdx * 0.07,
                       }}
-                      className={`inline-block mr-[0.18em] last:mr-0 ${
-                        isAnup
-                          ? "underline decoration-punch-red decoration-wavy decoration-2"
-                          : ""
-                      } ${
-                        isStuff
+                      className={`inline-block mr-[0.18em] last:mr-0 ${isAnup
+                        ? "underline decoration-punch-red decoration-wavy decoration-2"
+                        : ""
+                        } ${isStuff
                           ? "bg-electric-lime px-1.5 sm:px-3 border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] cursor-default transition-none hover:scale-[1.04] hover:-rotate-2"
                           : ""
-                      }`}
+                        }`}
                     >
                       {word}
                     </motion.span>
@@ -332,7 +329,7 @@ export default function Hero() {
             initial={{ y: 28, opacity: 0 }}
             animate={booting ? {} : { y: 0, opacity: 1 }}
             transition={{ type: "spring", stiffness: 200, damping: 22, delay: 0.98 }}
-            className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 w-full sm:w-auto"
+            className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 w-full sm:w-auto flex-wrap"
           >
             <motion.a
               href="#projects"
@@ -344,7 +341,7 @@ export default function Hero() {
               <ArrowUpRight className="w-5 h-5 sm:w-6 sm:h-6 group-hover:rotate-45 group-hover:scale-110 transition-transform duration-300" />
             </motion.a>
 
-            <motion.button
+            {/* <motion.button
               type="button"
               onClick={openContact}
               whileHover={{ scale: 1.03 }}
@@ -353,7 +350,19 @@ export default function Hero() {
             >
               LET&apos;S TALK
               <Sparkles className="w-4 h-4 sm:w-5 sm:h-5 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all" />
-            </motion.button>
+            </motion.button> */}
+
+            <motion.a
+              href="/Anup_Ashtankar_MERN_Resume_updated.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              whileHover={{ scale: 1.03 }}
+              whileTap={{ scale: 0.97 }}
+              className="w-full sm:w-auto group inline-flex items-center justify-center gap-2 bg-white text-black font-bold text-sm sm:text-base md:text-lg px-6 sm:px-8 py-3.5 sm:py-4 rounded-xl border-2 border-black shadow-[5px_5px_0px_0px_rgba(0,0,0,1)] sm:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] hover:bg-[#FCD12A] hover:translate-x-[3px] hover:translate-y-[3px] hover:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] active:translate-x-[5px] active:translate-y-[5px] active:shadow-none transition-all cursor-pointer"
+            >
+              RESUME
+              <Download className="w-4 h-4 sm:w-5 sm:h-5 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all" />
+            </motion.a>
           </motion.div>
         </div>
 
@@ -369,9 +378,9 @@ export default function Hero() {
               booting
                 ? {}
                 : {
-                    y: [0, -10, 0],
-                    rotate: [0, 1.5, 0, -1.5, 0],
-                  }
+                  y: [0, -10, 0],
+                  rotate: [0, 1.5, 0, -1.5, 0],
+                }
             }
             transition={{ duration: 6, repeat: Infinity, ease: "easeInOut", delay: 1.2 }}
             className="relative w-full"

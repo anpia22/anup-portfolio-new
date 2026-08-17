@@ -11,6 +11,7 @@ const navLinks = [
   { href: "#projects", label: "Projects" },
   { href: "#experience", label: "Experience" },
   { href: "#contact", label: "Contact" },
+  { href: "/Anup_Ashtankar_MERN_Resume_updated.pdf", label: "Resume", external: true },
 ];
 
 export default function Navbar() {
@@ -73,6 +74,8 @@ export default function Navbar() {
                     <motion.a
                       key={link.href}
                       href={link.href}
+                      target={link.external ? "_blank" : undefined}
+                      rel={link.external ? "noopener noreferrer" : undefined}
                       whileHover={{ y: -2 }}
                       className="relative px-3 py-2 font-mono text-xs font-bold uppercase tracking-wider text-black hover:text-punch-red transition-colors group"
                     >
@@ -96,7 +99,7 @@ export default function Navbar() {
                     onClick={openContact}
                     whileHover={{ scale: 1.04 }}
                     whileTap={{ scale: 0.96 }}
-                    className="hidden md:inline-flex items-center gap-2 bg-black text-white font-black text-xs uppercase tracking-wide px-4 py-2.5 rounded-xl border-2 border-black shadow-[4px_4px_0px_0px_rgba(204,255,0,1)] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0px_0px_rgba(204,255,0,1)] active:translate-x-[3px] active:translate-y-[3px] active:shadow-none transition-all"
+                    className="hidden md:inline-flex items-center gap-2 bg-black text-white font-black text-xs uppercase tracking-wide px-4 py-2.5 rounded-xl border-2 border-black shadow-[4px_4px_0px_0px_rgba(204,255,0,1)] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0px_0px_rgba(204,255,0,1)] active:translate-x-[3px] active:translate-y-[3px] active:shadow-none transition-all cursor-pointer"
                   >
                     <Sparkles className="w-3.5 h-3.5 text-electric-lime" />
                     Let&apos;s Talk
@@ -143,6 +146,8 @@ export default function Navbar() {
                 <motion.a
                   key={link.href}
                   href={link.href}
+                  target={link.external ? "_blank" : undefined}
+                  rel={link.external ? "noopener noreferrer" : undefined}
                   initial={{ opacity: 0, x: -12 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: 0.05 * i }}
@@ -159,7 +164,7 @@ export default function Navbar() {
                   openContact();
                 }}
                 whileTap={{ scale: 0.97 }}
-                className="w-full mt-2 inline-flex items-center justify-center gap-2 bg-black text-white font-black text-base uppercase px-4 py-4 rounded-xl border-2 border-black shadow-[4px_4px_0px_0px_rgba(255,77,77,1)]"
+                className="w-full mt-2 inline-flex items-center justify-center gap-2 bg-black text-white font-black text-base uppercase px-4 py-4 rounded-xl border-2 border-black shadow-[4px_4px_0px_0px_rgba(255,77,77,1)] cursor-pointer"
               >
                 <Sparkles className="w-4 h-4 text-electric-lime" />
                 Let&apos;s Talk

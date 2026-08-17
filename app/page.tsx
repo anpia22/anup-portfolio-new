@@ -1,6 +1,4 @@
-"use client";
-
-import dynamic from "next/dynamic";
+// Server Component — NO "use client" so Next.js renders real HTML for crawlers
 import MarqueeTicker from "@/components/MarqueeTicker";
 import SkillsPlayground from "@/components/SkillsPlayground";
 import Projects from "@/components/Projects";
@@ -11,17 +9,7 @@ import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
 import ContactModal from "@/components/ContactModal";
 import { ContactModalProvider } from "@/components/ContactModalContext";
-
-// Client-only: boot overlay + Framer Motion initial styles diverge under SSR/HMR
-const Hero = dynamic(() => import("@/components/Hero"), {
-  ssr: false,
-  loading: () => (
-    <section
-      className="relative min-h-svh w-full bg-black"
-      aria-hidden
-    />
-  ),
-});
+import Hero from "@/components/Hero";
 
 export default function Home() {
   return (

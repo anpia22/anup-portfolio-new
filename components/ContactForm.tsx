@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import confetti from "canvas-confetti";
 import { Send, CheckCircle2, Sparkles, User, Mail, MessageSquare } from "lucide-react";
+import { trackEvent, saveContactMessage } from "@/lib/firebase";
 
 const projectTypes = [
   "Full-stack web app",
@@ -28,7 +29,8 @@ export default function ContactForm({ variant = "section", onSuccess }: ContactF
     message: "",
   });
   const [errors, setErrors] = useState<Record<string, string>>({});
-  const [status, setStatus] = useState<"idle" | "sending" | "sent">("idle");
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
+  const [serverError, setServerError] = useState<string | null>(null);
 
   const isModal = variant === "modal";
 
@@ -49,23 +51,39 @@ export default function ContactForm({ variant = "section", onSuccess }: ContactF
     if (!validate()) return;
 
     setStatus("sending");
+    setServerError(null);
 
-    // Simulated send — swap for Formspree / API route when ready
-    await new Promise((r) => setTimeout(r, 900));
-
-    setStatus("sent");
-    confetti({
-      particleCount: 100,
-      spread: 70,
-      origin: { y: 0.65 },
-      colors: ["#CCFF00", "#FF4D4D", "#2563EB", "#FFFFFF", "#FACC15"],
+    const result = await saveContactMessage({
+      name: form.name.trim(),
+      email: form.email.trim(),
+      type: form.type,
+      message: form.message.trim(),
     });
 
-    setTimeout(() => {
-      setForm({ name: "", email: "", type: projectTypes[0], message: "" });
+    if (result.success) {
+      setStatus("sent");
+      trackEvent("generate_lead", {
+        event_category: "contact",
+        service_type: form.type,
+        form_variant: variant,
+      });
+
+      confetti({
+        particleCount: 100,
+        spread: 70,
+        origin: { y: 0.65 },
+        colors: ["#CCFF00", "#FF4D4D", "#2563EB", "#FFFFFF", "#FACC15"],
+      });
+
+      setTimeout(() => {
+        setForm({ name: "", email: "", type: projectTypes[0], message: "" });
+        setStatus("idle");
+        onSuccess?.();
+      }, 2400);
+    } else {
       setStatus("idle");
-      onSuccess?.();
-    }, 2200);
+      setServerError("Something went wrong saving your message. Please try again or email directly.");
+    }
   };
 
   const fieldClass =
@@ -80,11 +98,10 @@ export default function ContactForm({ variant = "section", onSuccess }: ContactF
             initial={{ opacity: 0, scale: 0.9, y: 12 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0 }}
-            className={`flex flex-col items-center justify-center text-center gap-3 py-10 px-4 rounded-2xl border-4 border-black ${
-              isModal
-                ? "bg-electric-lime text-black shadow-[6px_6px_0px_0px_rgba(255,77,77,1)]"
-                : "bg-electric-lime text-black shadow-[8px_8px_0px_0px_rgba(0,0,0,1)]"
-            }`}
+            className={`flex flex-col items-center justify-center text-center gap-3 py-10 px-4 rounded-2xl border-4 border-black ${isModal
+              ? "bg-electric-lime text-black shadow-[6px_6px_0px_0px_rgba(255,77,77,1)]"
+              : "bg-electric-lime text-black shadow-[8px_8px_0px_0px_rgba(0,0,0,1)]"
+              }`}
           >
             <CheckCircle2 className="w-12 h-12" />
             <p className="font-black text-2xl uppercase tracking-tight">Message locked in!</p>
@@ -152,11 +169,10 @@ export default function ContactForm({ variant = "section", onSuccess }: ContactF
                       whileHover={{ scale: 1.04 }}
                       whileTap={{ scale: 0.96 }}
                       onClick={() => setForm((f) => ({ ...f, type }))}
-                      className={`px-3 py-1.5 rounded-lg border-2 border-black font-mono text-xs font-bold transition-all ${
-                        active
-                          ? "bg-electric-lime text-black shadow-[3px_3px_0px_0px_rgba(0,0,0,1)]"
-                          : "bg-white text-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-[1px_1px_0px_0px_rgba(0,0,0,1)]"
-                      }`}
+                      className={`px-3 py-1.5 rounded-lg border-2 border-black font-mono text-xs font-bold transition-all cursor-pointer ${active
+                        ? "bg-electric-lime text-black shadow-[3px_3px_0px_0px_rgba(0,0,0,1)]"
+                        : "bg-white text-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-[1px_1px_0px_0px_rgba(0,0,0,1)]"
+                        }`}
                     >
                       {type}
                     </motion.button>
@@ -182,12 +198,18 @@ export default function ContactForm({ variant = "section", onSuccess }: ContactF
               )}
             </label>
 
+            {serverError && (
+              <div className="p-3 bg-punch-red/10 border-2 border-punch-red rounded-xl text-punch-red font-mono text-xs font-bold">
+                {serverError}
+              </div>
+            )}
+
             <motion.button
               type="submit"
               disabled={status === "sending"}
               whileHover={{ scale: status === "sending" ? 1 : 1.03 }}
               whileTap={{ scale: status === "sending" ? 1 : 0.97 }}
-              className="group w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-black text-white font-black text-base px-8 py-4 rounded-xl border-2 border-black shadow-[6px_6px_0px_0px_rgba(255,77,77,1)] hover:translate-x-[3px] hover:translate-y-[3px] hover:shadow-[2px_2px_0px_0px_rgba(255,77,77,1)] active:translate-x-[5px] active:translate-y-[5px] active:shadow-none disabled:opacity-70 disabled:pointer-events-none transition-all"
+              className="group w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-black text-white font-black text-base px-8 py-4 rounded-xl border-2 border-black shadow-[6px_6px_0px_0px_rgba(255,77,77,1)] hover:translate-x-[3px] hover:translate-y-[3px] hover:shadow-[2px_2px_0px_0px_rgba(255,77,77,1)] active:translate-x-[5px] active:translate-y-[5px] active:shadow-none disabled:opacity-70 disabled:pointer-events-none transition-all cursor-pointer"
             >
               {status === "sending" ? (
                 <>

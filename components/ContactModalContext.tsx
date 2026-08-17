@@ -1,10 +1,11 @@
 "use client";
 
 import React, { createContext, useCallback, useContext, useEffect, useState } from "react";
+import { trackEvent } from "@/lib/firebase";
 
 interface ContactModalContextValue {
   isOpen: boolean;
-  openContact: () => void;
+  openContact: (source?: unknown) => void;
   closeContact: () => void;
 }
 
@@ -13,7 +14,11 @@ const ContactModalContext = createContext<ContactModalContextValue | null>(null)
 export function ContactModalProvider({ children }: { children: React.ReactNode }) {
   const [isOpen, setIsOpen] = useState(false);
 
-  const openContact = useCallback(() => setIsOpen(true), []);
+  const openContact = useCallback((source?: unknown) => {
+    const triggerSource = typeof source === "string" ? source : "modal_trigger";
+    trackEvent("contact_modal_open", { trigger_source: triggerSource });
+    setIsOpen(true);
+  }, []);
   const closeContact = useCallback(() => setIsOpen(false), []);
 
   useEffect(() => {

@@ -156,7 +156,7 @@ export default function SkillsPlayground() {
                   whileHover={{ scale: 1.15, rotate: 90 }}
                   whileTap={{ scale: 0.9 }}
                   onClick={() => setSelectedSkill(null)}
-                  className="text-gray-400 hover:text-white transition-colors"
+                  className="text-gray-400 hover:text-white transition-colors cursor-pointer"
                 >
                   <X className="w-5 h-5" />
                 </motion.button>
@@ -176,7 +176,7 @@ export default function SkillsPlayground() {
                     whileHover={{ scale: 1.05 }}
                     whileTap={{ scale: 0.95 }}
                     onClick={() => setSelectedSkill(null)}
-                    className="bg-electric-lime text-black font-extrabold px-5 py-2.5 rounded-lg text-xs uppercase border-2 border-black shadow-[4px_4px_0px_0px_rgba(255,255,255,1)] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[1px_1px_0px_0px_rgba(255,255,255,1)] active:translate-x-[4px] active:translate-y-[4px] active:shadow-none transition-all"
+                    className="bg-electric-lime text-black font-extrabold px-5 py-2.5 rounded-lg text-xs uppercase border-2 border-black shadow-[4px_4px_0px_0px_rgba(255,255,255,1)] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[1px_1px_0px_0px_rgba(255,255,255,1)] active:translate-x-[4px] active:translate-y-[4px] active:shadow-none transition-all cursor-pointer"
                   >
                     CLOSE TERMINAL
                   </motion.button>
