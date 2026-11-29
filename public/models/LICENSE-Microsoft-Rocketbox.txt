@@ -2,7 +2,9 @@ rider.glb is derived from "Male_Adult_17" in the Microsoft Rocketbox avatar libr
 https://github.com/microsoft/Microsoft-Rocketbox
 
 Changes: converted from FBX to glTF, textures reduced, a brand mark removed from the
-jacket, unused animations and facial shapes dropped.
+jacket, cap removed, unused animations and facial shapes dropped, and the head reshaped and
+retextured to the likeness of the site owner (from their own photograph, which is not
+covered by this licence and may not be reused).
 
 MIT License
 
