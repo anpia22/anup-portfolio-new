@@ -220,7 +220,10 @@ export default function Home() {
         </Stop>
       </main>
 
-      <footer>Designed and built by Anup Ashtankar.</footer>
+      <footer>
+        Designed and built by Anup Ashtankar. Rider model:{" "}
+        <a href="/models/LICENSE-Microsoft-Rocketbox.txt">Microsoft Rocketbox, MIT License</a>.
+      </footer>
     </>
   );
 }
