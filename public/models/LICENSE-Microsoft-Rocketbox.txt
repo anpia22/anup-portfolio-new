@@ -1,3 +1,9 @@
+people.glb is derived from the Microsoft Rocketbox avatars Male_Adult_01, 02, 05, 06, 07, 08, 09
+and Female_Adult_02, 03, 05, 06, 08.
+
+Changes: converted from FBX to glTF, body and head textures combined and reduced, skin tones
+and eye colour retinted, fine hair layers, finger bones and facial bones and shapes dropped.
+
 rider.glb is derived from "Male_Adult_17" in the Microsoft Rocketbox avatar library
 https://github.com/microsoft/Microsoft-Rocketbox
 
