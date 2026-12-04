@@ -125,6 +125,12 @@ section:not(#contact) .card{max-height:calc(100vh - 160px);overflow-y:auto}
 a{color:inherit}
 a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .links{display:flex;flex-wrap:wrap;gap:6px 14px;margin:14px 0 0;padding:0;list-style:none;font-size:13px;font-weight:600}
+.shot{display:block;margin:0 0 12px;border:2px solid var(--ink);border-radius:8px;overflow:hidden;line-height:0;background:#e8e8e8}
+.shot img{width:100%;height:auto;display:block;transition:transform .4s}
+.shot:hover img{transform:scale(1.03)}
+@media(max-height:860px){.shot img{height:140px;object-fit:cover;object-position:top}}
+.contact-foot{display:flex;flex-wrap:wrap;align-items:center;gap:14px 18px;margin-top:18px}
+.contact-foot .social-card{margin:0}
 .hdr-right{display:flex;align-items:center;gap:12px}
 .social{display:flex;gap:10px;margin:0;padding:0;list-style:none}
 .social a{pointer-events:auto;display:grid;place-items:center;border:2px solid var(--ink);border-radius:50%;background:var(--card);color:var(--ink);box-shadow:3px 3px 0 var(--ink);transition:transform .15s,background .15s,box-shadow .15s}
@@ -134,11 +140,12 @@ a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .social-header a{width:34px;height:34px}
 .social-header svg{width:16px;height:16px}
 .social-card{margin:18px 0 0}
-.social-card a{width:46px;height:46px}
-.social-card svg{width:21px;height:21px}
+.social-card a{width:42px;height:42px}
+.social-card svg{width:19px;height:19px}
 @media(max-width:900px){.social-header{display:none}}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;padding:0;list-style:none}
 .chips li{border:2px solid var(--ink);border-radius:6px;padding:5px 10px;font-size:13px;font-weight:600;background:var(--card)}
+.chips li span{display:block;font-size:11px;font-weight:400;color:#444;margin-top:1px}
 .chips li:nth-child(3n+1){background:var(--yellow)}
 .chips li:nth-child(3n+2){background:#f6fbe3}
 .error{color:#b3261e}

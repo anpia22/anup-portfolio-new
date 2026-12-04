@@ -37,7 +37,7 @@ export const metadata: Metadata = {
     siteName: "Anup Ashtankar Portfolio",
     images: [
       {
-        url: "/Images/og-image.png",
+        url: "/Images/og-image-2.png",
         width: 1200,
         height: 630,
         alt: "Anup Ashtankar - Full-Stack Web Developer",
@@ -51,7 +51,7 @@ export const metadata: Metadata = {
     title: "Anup Ashtankar - Full-Stack Web Developer",
     description:
       "Full-stack developer building fast Next.js apps, CRMs, and APIs. Based in Pune, India.",
-    images: ["/Images/og-image.png"],
+    images: ["/Images/og-image-2.png"],
   },
   robots: {
     index: true,

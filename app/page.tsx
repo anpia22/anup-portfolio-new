@@ -1,6 +1,7 @@
 // Server Component — all stop content is in the static HTML for crawlers.
 import PlotTabs from "@/components/PlotTabs";
 import RoadContactForm from "@/components/RoadContactForm";
+import ProjectShot from "@/components/ProjectShot";
 import RoadScene from "@/components/RoadScene";
 import SocialLinks from "@/components/SocialLinks";
 
@@ -57,15 +58,16 @@ const EXPERIENCE = [
   },
 ];
 
-const MORE_WORK = [
-  "Shapoorji Pallonji Sensorium",
-  "WYCE Corp",
-  "Jain Solar Power",
-  "Beyond Bliss Lonavala",
-  "Kunal Sky Oasis Balewadi",
-  "CIIIT",
-  "TDS",
-  "Apply4malaysia",
+// a short line only where the client's business is public knowledge; the rest stay as names
+const MORE_WORK: [string, string?][] = [
+  ["Shapoorji Pallonji Sensorium", "Homes, Hinjewadi, Pune"],
+  ["WYCE Corp", "Real estate developer, Pune"],
+  ["Jain Solar Power", "Rooftop solar, Pune"],
+  ["Beyond Bliss Lonavala"],
+  ["Kunal Sky Oasis Balewadi", "Homes, Balewadi, Pune"],
+  ["CIIIT"],
+  ["TDS"],
+  ["Apply4malaysia"],
 ];
 
 const SPEED = [
@@ -140,6 +142,7 @@ export default function Home() {
 
         <Stop id="sambhavpro" index={2}>
           <span className="label">Stop 2: the solar farm</span>
+          <ProjectShot src="/Images/projects/sambhavpro.webp" alt="The SambhavPro home page" href="https://sambhavpro.com/" />
           <h2>SambhavPro</h2>
           <p>
             Solar lead platform: public marketing site, CRM and custom CMS with pipeline tracking, billing and
@@ -158,6 +161,7 @@ export default function Home() {
 
         <Stop id="connect360" index={3}>
           <span className="label">Stop 3: the office block</span>
+          <ProjectShot src="/Images/projects/connect360.webp" alt="The Connect360 home page" href="https://connect360.in/" />
           <h2>Connect360</h2>
           <p>
             B2B platform with CRM and CMS modules, sales-pipeline tracking, automated workflows and real-time
@@ -186,8 +190,11 @@ export default function Home() {
             request.
           </p>
           <ul className="chips">
-            {MORE_WORK.map((name) => (
-              <li key={name}>{name}</li>
+            {MORE_WORK.map(([name, kind]) => (
+              <li key={name}>
+                {name}
+                {kind && <span>{kind}</span>}
+              </li>
             ))}
           </ul>
         </Stop>
@@ -239,12 +246,17 @@ export default function Home() {
             Email: <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
           </p>
           <RoadContactForm />
-          <SocialLinks variant="card" />
+          <div className="contact-foot">
+            <SocialLinks variant="card" />
+            <a className="btn" href={RESUME} target="_blank" rel="noopener noreferrer" data-track="Resume">
+              Resume
+            </a>
+          </div>
         </Stop>
       </main>
 
       <footer>
-        Designed and built by Anup Ashtankar. Rider and people models:{" "}
+        Designed and built by Anup Ashtankar. Rider avatar made with Avaturn. People models:{" "}
         <a href="/models/LICENSE-Microsoft-Rocketbox.txt">Microsoft Rocketbox, MIT License</a>.
       </footer>
     </>

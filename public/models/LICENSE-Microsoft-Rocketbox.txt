@@ -4,13 +4,10 @@ and Female_Adult_02, 03, 05, 06, 08.
 Changes: converted from FBX to glTF, body and head textures combined and reduced, skin tones
 and eye colour retinted, fine hair layers, finger bones and facial bones and shapes dropped.
 
-rider.glb is derived from "Male_Adult_17" in the Microsoft Rocketbox avatar library
-https://github.com/microsoft/Microsoft-Rocketbox
-
-Changes: converted from FBX to glTF, textures reduced, a brand mark removed from the
-jacket, cap removed, unused animations and facial shapes dropped, and the head reshaped and
-retextured to the likeness of the site owner (from their own photograph, which is not
-covered by this licence and may not be reused).
+rider.glb is not a Rocketbox model. It is an avatar of the site owner generated with
+Avaturn (https://avaturn.me) from their own photograph. For the web, its textures were
+resized and re-encoded, its built-in animation was removed and its data was compressed.
+It is not covered by this licence and may not be reused.
 
 MIT License
 

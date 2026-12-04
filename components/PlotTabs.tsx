@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import ProjectShot from "./ProjectShot";
 
 const PLOTS = [
   {
@@ -9,6 +10,7 @@ const PLOTS = [
     text: "Property listings with developer showcase, blog and lead capture, plus a self-managed CMS so the client never needs a developer for content.",
     stats: ["70+ listings", "30+ inquiries a month"],
     domain: "bullseyeprosol.com",
+    image: "/Images/projects/bullseyeprosol.webp",
   },
   {
     tab: "NA Plots Pune",
@@ -16,6 +18,7 @@ const PLOTS = [
     text: "Listing site with multi-filter search across 13+ listings and a custom API.",
     stats: ["Multi-filter search", "Custom CMS"],
     domain: "naplotsinpune.com",
+    image: "/Images/projects/naplotsinpune.webp",
   },
 ];
 
@@ -40,6 +43,7 @@ export default function PlotTabs() {
       </div>
       {PLOTS.map((plot, i) => (
         <div key={plot.tab} role="tabpanel" hidden={i !== active}>
+          <ProjectShot src={plot.image} alt={`The ${plot.title} home page`} href={`https://${plot.domain}/`} />
           <h2>{plot.title}</h2>
           <p>{plot.text}</p>
           <ul className="stats">
