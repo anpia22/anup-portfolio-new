@@ -223,7 +223,7 @@ export default function Footer() {
                 Icon: GitHubIcon,
               },
               {
-                href: "https://linkedin.com/in/anup-ashtankar",
+                href: "https://www.linkedin.com/in/anup-ashtankar/",
                 label: "LinkedIn",
                 hover: "hover:border-hyper-blue hover:text-hyper-blue",
                 Icon: LinkedInIcon,

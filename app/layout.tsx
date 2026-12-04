@@ -83,7 +83,7 @@ const jsonLd = {
       email: "anupashtankar@outlook.com",
       sameAs: [
         "https://github.com/anpia22",
-        "https://linkedin.com/in/anup-ashtankar",
+        "https://www.linkedin.com/in/anup-ashtankar/",
       ],
       knowsAbout: [
         "React",

@@ -2,6 +2,7 @@
 import PlotTabs from "@/components/PlotTabs";
 import RoadContactForm from "@/components/RoadContactForm";
 import RoadScene from "@/components/RoadScene";
+import SocialLinks from "@/components/SocialLinks";
 
 const EMAIL = "anupashtankar@outlook.com";
 const RESUME = "/Anup_Ashtankar_MERN_Resume_updated.pdf";
@@ -10,7 +11,7 @@ const SKILLS = [
   ["Frontend", "React, Next.js App Router, TypeScript, Tailwind, Redux, Vite"],
   ["Backend", "Node.js, Express, REST API design, JWT auth, RBAC"],
   ["Database", "MongoDB, PostgreSQL, MySQL, Prisma, Firebase"],
-  ["Tools", "Docker, Linux servers, Git, Cursor, Copilot"],
+  ["Tools", "Docker, Git, Vercel, Netlify, Postman, Figma, Cursor, Copilot"],
 ];
 
 const EXPERIENCE = [
@@ -45,6 +46,26 @@ const EXPERIENCE = [
       "Owned the complete product lifecycle from initial scoping to cloud server deployment and client handoff.",
     ],
   },
+  {
+    company: "Education",
+    role: "BCA and a full-stack course",
+    period: "2018 to 2024, Amravati and Wardha",
+    highlights: [
+      "Bachelor of Computer Applications (BCA), Sant Gadge Baba Amravati University, Aug 2018 to May 2021.",
+      "Full Stack Web Development course, Cosmos Digital Services, Wardha, Dec 2022 to Jan 2024.",
+    ],
+  },
+];
+
+const MORE_WORK = [
+  "Shapoorji Pallonji Sensorium",
+  "WYCE Corp",
+  "Jain Solar Power",
+  "Beyond Bliss Lonavala",
+  "Kunal Sky Oasis Balewadi",
+  "CIIIT",
+  "TDS",
+  "Apply4malaysia",
 ];
 
 const SPEED = [
@@ -52,13 +73,6 @@ const SPEED = [
   ["Organic traffic growth", "+60%"],
   ["Production apps built", "16+"],
   ["Faster feature delivery", "+50%"],
-];
-
-const SOCIALS = [
-  ["GitHub", "https://github.com/anpia22"],
-  ["LinkedIn", "https://linkedin.com/in/anup-ashtankar"],
-  ["WhatsApp", "https://wa.me/919767524432"],
-  ["Instagram", "https://www.instagram.com/aspire__01"],
 ];
 
 // The scene toggles the "on" class on whichever stop is in view.
@@ -85,10 +99,13 @@ export default function Home() {
 
       <header>
         <span className="logo">anup.dev</span>
-        <span className="tag">
-          <span className="dot" />
-          Available for roles
-        </span>
+        <div className="hdr-right">
+          <SocialLinks variant="header" />
+          <span className="tag">
+            <span className="dot" />
+            Available for roles
+          </span>
+        </div>
       </header>
 
       <main>
@@ -96,8 +113,8 @@ export default function Home() {
           <span className="label">Starting from Pune</span>
           <h1>Hi, I&apos;m Anup. I build web apps that run fast.</h1>
           <p>
-            Full-stack developer, 3+ years turning complex ideas into fast, reliable web applications. Scroll to
-            ride along: every stop on this road is something I shipped.
+            Full-stack developer, 4+ years turning complex ideas into fast, reliable web applications. Scroll to
+            ride along: every stop on this road is part of my work.
           </p>
           <div className="btns">
             <a className="btn dark" href="#skills">Ride to my work</a>
@@ -161,10 +178,24 @@ export default function Home() {
           <PlotTabs />
         </Stop>
 
-        <Stop id="experience" index={5}>
+        <Stop id="more-work" index={5}>
+          <span className="label">Stop 5: the building site</span>
+          <h2>More work</h2>
+          <p>
+            Eight more client sites, each built with Next.js, Node.js and Express. The full list is available on
+            request.
+          </p>
+          <ul className="chips">
+            {MORE_WORK.map((name) => (
+              <li key={name}>{name}</li>
+            ))}
+          </ul>
+        </Stop>
+
+        <Stop id="experience" index={6}>
           <span className="label">Milestones on the road</span>
-          <h2>Experience</h2>
-          <p className="note">Select a role to see what I did there.</p>
+          <h2>Experience and education</h2>
+          <p className="note">Select an entry to see more.</p>
           <div className="timeline">
             {EXPERIENCE.map(({ company, role, period, highlights }, i) => (
               // a shared name makes opening one role close the others
@@ -185,8 +216,8 @@ export default function Home() {
           </div>
         </Stop>
 
-        <Stop id="speed" index={6}>
-          <span className="label">Stop 6: the speed tower</span>
+        <Stop id="speed" index={7}>
+          <span className="label">Stop 7: the speed tower</span>
           <h2>Built for speed</h2>
           <p>Slow sites kill conversions. I design and optimise every application to feel quick.</p>
           <table>
@@ -201,22 +232,14 @@ export default function Home() {
           </table>
         </Stop>
 
-        <Stop id="contact" index={7}>
+        <Stop id="contact" index={8}>
           <span className="label">End of the road: your project here</span>
           <h2>Got a project or an open role?</h2>
           <p>
             Email: <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
           </p>
           <RoadContactForm />
-          <ul className="links">
-            {SOCIALS.map(([label, href]) => (
-              <li key={label}>
-                <a href={href} target="_blank" rel="noopener noreferrer" data-track={label}>
-                  {label}
-                </a>
-              </li>
-            ))}
-          </ul>
+          <SocialLinks variant="card" />
         </Stop>
       </main>
 

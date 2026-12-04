@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { trackEvent } from "@/lib/firebase";
 import { readMuted, storeMuted } from "@/lib/road/cinema";
 
-const STOPS = ["Start", "Skills", "SambhavPro", "Connect360", "Plots", "Experience", "Speed", "Contact"];
+const STOPS = ["Start", "Skills", "SambhavPro", "Connect360", "Real estate", "More work", "Experience", "Speed", "Contact"];
 
 const subscribeSound = (onChange: () => void) => {
   addEventListener("road:sound", onChange);
