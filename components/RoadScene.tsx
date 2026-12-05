@@ -87,7 +87,7 @@ export default function RoadScene() {
 
       <div id="loader" className={started ? "gone" : undefined} role="dialog" aria-label="Loading">
         <div className="load-box">
-          <span className="logo">anup.dev</span>
+          <span className="logo">Anup Ashtankar</span>
           <div className="bar">
             <i style={{ width: `${load.percent}%` }} />
           </div>

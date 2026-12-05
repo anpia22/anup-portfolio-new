@@ -100,7 +100,7 @@ export default function Home() {
       </noscript>
 
       <header>
-        <span className="logo">anup.dev</span>
+        <span className="logo">Anup Ashtankar</span>
         <div className="hdr-right">
           <SocialLinks variant="header" />
           <span className="tag">
