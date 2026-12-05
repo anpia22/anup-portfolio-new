@@ -128,7 +128,7 @@ export default function Home() {
         </Stop>
 
         <Stop id="skills" index={1}>
-          <span className="label">Roadside signs</span>
+          <span className="label">Stop 1: the roadside signs</span>
           <h2>The tools I build with</h2>
           <div className="groups">
             {SKILLS.map(([title, list], i) => (
@@ -168,8 +168,9 @@ export default function Home() {
             client record sync.
           </p>
           <ul className="stats">
-            <li>130+ monthly visitors</li>
             <li>5 active businesses</li>
+            <li>CRM + CMS modules</li>
+            <li>130+ monthly visitors</li>
           </ul>
           <p className="stack">Next.js, Vite, Node.js, Express, REST APIs</p>
           <a className="btn" href="https://connect360.in/" target="_blank" rel="noopener noreferrer" data-track="Connect360">
@@ -200,7 +201,7 @@ export default function Home() {
         </Stop>
 
         <Stop id="experience" index={6}>
-          <span className="label">Milestones on the road</span>
+          <span className="label">Stop 6: the milestones</span>
           <h2>Experience and education</h2>
           <p className="note">Select an entry to see more.</p>
           <div className="timeline">

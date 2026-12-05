@@ -118,7 +118,7 @@ body.intro :is(header,main,.rail,#odo,#soundBtn){opacity:0;pointer-events:none}
 @media(max-width:600px){#soundBtn{bottom:10px;font-size:12px}}
 /* while the 3D road runs, the skills are printed on the hoardings instead of a card;
    the card stays in the page for search engines and screen readers */
-@media(min-width:901px){.road-live :is(#skills,#experience) .card{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}}
+@media(min-width:901px){.road-live #skills .card{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}}
 section#contact{height:auto;min-height:100vh}
 section#contact .stick{position:static;height:auto;min-height:100vh}
 section:not(#contact) .card{max-height:calc(100vh - 160px);overflow-y:auto}
